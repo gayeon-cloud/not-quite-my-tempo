@@ -200,7 +200,7 @@ main{padding-top:var(--hdr)}
 .concept h3 em{font-family:var(--serif);font-style:normal;font-size:11.5px;letter-spacing:.14em;color:var(--gold)}
 .concept .cbody{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.65}
 .crows{margin-top:14px;display:grid;gap:9px}
-.crow{display:grid;grid-template-columns:74px 1fr;gap:12px;padding-top:9px;border-top:1px dashed var(--line)}
+.crow{display:grid;grid-template-columns:90px 1fr;gap:12px;padding-top:9px;border-top:1px dashed var(--line)}
 .crow b{font-size:12px;letter-spacing:.02em;color:var(--ink)}
 .crow span{font-size:12.5px;color:var(--muted);line-height:1.55}
 .cnote{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:12px;color:#8A8171;line-height:1.6}
@@ -218,7 +218,7 @@ main{padding-top:var(--hdr)}
 .face{
   grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:20px 18px 18px;
-  display:flex;flex-direction:column;min-height:378px;
+  display:flex;flex-direction:column;min-height:352px;
 }
 .face.back{transform:rotateY(180deg);background:#1E1C19;border-color:#1E1C19;color:var(--ivory);justify-content:space-between}
 .p-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -294,6 +294,10 @@ main{padding-top:var(--hdr)}
 .tface.back .modes button{border-color:rgba(247,244,237,.22);color:rgba(247,244,237,.6)}
 .modes button.on{background:var(--gold);border-color:var(--gold);color:#fff}
 .tface.back .modes button.on{background:#E7C766;border-color:#E7C766;color:#1A1A1A}
+.tface.back .btn.ghost{border-color:rgba(247,244,237,.28);color:rgba(247,244,237,.78)}
+.tface.back .btn.ghost:hover{background:rgba(247,244,237,.14);border-color:rgba(247,244,237,.55);color:#FFFDF8}
+.back-lines .sentence{margin:0 0 6px}
+.back-lines .sentence:last-child{margin-bottom:0}
 
 /* ---------- STEP 4 ---------- */
 .s4{display:grid;grid-template-columns:1.06fr .94fr;gap:44px;align-items:start}
@@ -303,7 +307,7 @@ main{padding-top:var(--hdr)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
 .s4-input{display:flex;align-items:baseline;gap:10px;margin-top:26px;flex-wrap:wrap;font-size:clamp(18px,2vw,23px);font-weight:500;letter-spacing:-.035em;line-height:2}
 .s4-input input{
-  flex:1 1 200px;min-width:160px;padding:0 4px 3px;border:0;border-bottom:1.5px solid var(--gold);
+  flex:0 1 300px;min-width:160px;max-width:300px;padding:0 4px 3px;border:0;border-bottom:1.5px solid var(--gold);
   background:transparent;font:inherit;color:var(--gold);letter-spacing:-.03em;
 }
 .s4-input input::placeholder{color:rgba(184,134,11,.38)}
@@ -316,7 +320,7 @@ main{padding-top:var(--hdr)}
   overflow:hidden;
 }
 .ticket::before,.ticket::after{
-  content:"";position:absolute;top:58%;width:18px;height:18px;border-radius:50%;background:var(--ivory);
+  content:"";position:absolute;bottom:38px;width:16px;height:16px;border-radius:50%;background:var(--ivory);
   border:1px solid #D9CFB8;
 }
 .ticket::before{left:-10px}
@@ -327,11 +331,11 @@ main{padding-top:var(--hdr)}
 .tk-body{padding:26px 0 22px;min-height:132px;display:flex;align-items:center}
 .tk-sentence{font-size:21px;line-height:1.65;letter-spacing:-.045em;font-weight:600;color:var(--ink)}
 .tk-sentence em{font-style:normal;color:var(--gold)}
-.tk-foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px dashed #D9CFB8;padding-top:12px;font-size:10.5px;color:#A79E8C;letter-spacing:.04em}
+.tk-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #D9CFB8;height:46px;padding-top:0;font-size:10.5px;color:#A79E8C;letter-spacing:.04em}
 .tk-clock{width:26px;height:26px;border:1px solid #D9CFB8;border-radius:50%;position:relative}
 .tk-clock::before,.tk-clock::after{content:"";position:absolute;background:#A79E8C;left:50%;top:50%}
-.tk-clock::before{width:1px;height:8px;transform-origin:bottom;transform:translate(-50%,-100%) rotate(38deg)}
-.tk-clock::after{width:1px;height:5px;transform-origin:bottom;transform:translate(-50%,-100%) rotate(-70deg)}
+.tk-clock::before{width:1px;height:8px;transform-origin:bottom center;transform:translate(-50%,-100%) rotate(8deg)}
+.tk-clock::after{width:1px;height:5px;transform-origin:bottom center;transform:translate(-50%,-100%) rotate(118deg)}
 .tk-note{margin-top:14px;font-size:11px;color:var(--muted);text-align:center;letter-spacing:.02em}
 
 /* ---------- STEP 5 ---------- */
@@ -345,11 +349,11 @@ main{padding-top:var(--hdr)}
   transition:transform .25s,box-shadow .25s,border-color .25s;
 }
 .wall-card:hover{transform:translateY(-4px);box-shadow:0 18px 34px -26px rgba(26,26,26,.6);border-color:#CEC4AE}
-.wall-card .wc-text{font-size:14.5px;line-height:1.7;letter-spacing:-.025em;color:#2A251E;display:block}
+.wall-card .wc-text{font-size:15.5px;line-height:1.7;letter-spacing:-.025em;color:#2A251E;display:block}
 .wall-card .wc-foot{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:10.5px;color:#A29884;letter-spacing:.04em}
 .wall-card .tape{
-  position:absolute;top:-7px;left:50%;transform:translateX(-50%) rotate(-1.5deg);
-  width:54px;height:15px;background:rgba(184,134,11,.16);border-left:1px solid rgba(184,134,11,.14);border-right:1px solid rgba(184,134,11,.14);
+  position:absolute;top:-6px;left:50%;transform:translateX(-50%) rotate(-1.5deg);
+  width:46px;height:12px;background:rgba(184,134,11,.13);border-left:1px solid rgba(184,134,11,.1);border-right:1px solid rgba(184,134,11,.1);
 }
 .wall-card:nth-child(3n) .tape{transform:translateX(-50%) rotate(1.6deg);background:rgba(26,26,26,.07)}
 .wall-card:nth-child(4n){transform:rotate(-.55deg)}
@@ -650,11 +654,11 @@ main{padding-top:var(--hdr)}
                 <button class="on" id="modeAnxious" data-mode="anxious">조급한 편</button>
                 <button id="modeOk" data-mode="ok">괜찮은 편</button>
               </div>
-              <p class="sentence small" id="backSentence"></p>
+              <div class="back-lines" id="backSentence"></div>
             </div>
             <div class="tactions">
-              <button class="btn ghost" id="fillBack" style="border-color:rgba(247,244,237,.3);color:rgba(247,244,237,.75)">예시 채우기</button>
-              <button class="btn ghost" id="unflipBtn" style="border-color:rgba(247,244,237,.3);color:rgba(247,244,237,.75)">← 앞면으로</button>
+              <button class="btn ghost" id="fillBack">예시 채우기</button>
+              <button class="btn ghost" id="unflipBtn">← 앞면으로</button>
             </div>
           </div>
         </div>
@@ -878,13 +882,16 @@ main{padding-top:var(--hdr)}
       li.appendChild(b); li.appendChild(sp);
       list.appendChild(li);
     });
-    var hasCompare = state.selected.some(function(s){ return s.concept === "compare" || s.concept === "both"; });
-    var hasClock   = state.selected.some(function(s){ return s.concept === "clock"   || s.concept === "both"; });
+    var cCount = 0, kCount = 0;
+    state.selected.forEach(function(s){
+      if(s.concept === "compare" || s.concept === "both") cCount++;
+      if(s.concept === "clock" || s.concept === "both") kCount++;
+    });
     var empty = state.selected.length === 0;
-    $("#cA").classList.toggle("is-focus", hasCompare);
-    $("#cB").classList.toggle("is-focus", hasClock);
-    $("#badgeA").hidden = !hasCompare || empty;
-    $("#badgeB").hidden = !hasClock || empty;
+    $("#cA").classList.toggle("is-focus", cCount > 0);
+    $("#cB").classList.toggle("is-focus", kCount > 0);
+    $("#badgeA").hidden = empty || cCount === 0 || kCount > cCount;
+    $("#badgeB").hidden = empty || kCount === 0 || cCount >= kCount;
   }
 
   /* ---------------- STEP 2 : 인물 카드 ---------------- */
@@ -915,9 +922,9 @@ main{padding-top:var(--hdr)}
       no:"03", name:"레이 크록", en:"Ray Kroc · 1902–1984",
       age:52,
       tl:[
-        {age:"10대", txt:"피아노 연주로 돈을 법"},
+        {age:"10대", txt:"피아노 연주로 돈을 범다"},
         {age:"30대", txt:"종이컵 영업"},
-        {age:"37", txt:"밀크세이크 믹서 사업"},
+        {age:"37", txt:"밀크셰이크 믹서 사업"},
         {age:"52", txt:"프랜차이즈 권리를 얻음", key:true},
         {age:"53", txt:"첫 매장을 엶"}
       ],
@@ -994,9 +1001,10 @@ main{padding-top:var(--hdr)}
 
   function buildBack(){
     if(state.mode === "anxious"){
-      backSentence.innerHTML = '나는 지금 <input class="blank" id="b1" type="text" maxlength="26" placeholder="빈칸" autocomplete="off"> 하는 중이다. 그래서 앞으로 <input class="blank" id="b2" type="text" maxlength="26" placeholder="빈칸" autocomplete="off"> 하고 싶다.';
+      backSentence.innerHTML = '<p class="sentence small">나는 지금 <input class="blank" id="b1" type="text" maxlength="26" placeholder="빈칸" autocomplete="off"> 하는 중이다.</p>'
+        + '<p class="sentence small">그래서 앞으로 <input class="blank" id="b2" type="text" maxlength="26" placeholder="빈칸" autocomplete="off"> 하고 싶다.</p>';
     } else {
-      backSentence.innerHTML = '내 속도를 지키는 나만의 방법은 <input class="blank" id="b3" type="text" maxlength="34" placeholder="빈칸" autocomplete="off"> 이다.';
+      backSentence.innerHTML = '<p class="sentence small">내 속도를 지키는 나만의 방법은 <input class="blank" id="b3" type="text" maxlength="34" placeholder="빈칸" autocomplete="off"> 이다.</p>';
     }
     $$("#tcard .blank").forEach(function(inp){
       inp.addEventListener("input", function(){ autoGrow(inp); });
