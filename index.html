@@ -114,7 +114,8 @@ main{padding-top:var(--hdr)}
 .btn.gold{border-color:var(--gold);color:var(--gold)}
 .btn.gold:hover{background:var(--gold);color:#fff}
 .btn:disabled{opacity:.35;pointer-events:none}
-.vnav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:46px;padding-top:20px;border-top:1px solid var(--line-soft)}
+.vnav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:40px;padding:15px 0 16px;border-top:1px solid var(--line-soft);
+  position:sticky;bottom:0;z-index:20;background:var(--ivory)}
 .vnav .hint{font-size:11.5px;color:var(--muted);letter-spacing:.04em}
 .vnav .hint kbd{font-family:var(--serif);border:1px solid var(--line);border-bottom-width:2px;border-radius:2px;padding:1px 5px;font-size:10.5px;color:var(--muted)}
 
@@ -269,7 +270,8 @@ main{padding-top:var(--hdr)}
   display:flex;flex-direction:column;justify-content:space-between;min-height:392px;
   box-shadow:0 22px 50px -40px rgba(26,26,26,.7);
 }
-.tface.back{transform:rotateY(180deg);background:#1E1C19;border-color:#1E1C19;color:var(--ivory)}
+.tface.back{transform:rotateY(180deg);background:#1E1C19;border-color:#1E1C19;color:var(--ivory);justify-content:center;position:relative;padding-bottom:82px}
+.tface.back .tactions{position:absolute;left:32px;right:32px;bottom:24px}
 .tface .tlabel{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:9px}
 .tface.back .tlabel{color:rgba(247,244,237,.55)}
 .tface .tlabel i{width:4px;height:4px;border-radius:50%;background:var(--gold);display:block}
@@ -922,7 +924,7 @@ main{padding-top:var(--hdr)}
       no:"03", name:"레이 크록", en:"Ray Kroc · 1902–1984",
       age:52,
       tl:[
-        {age:"10대", txt:"피아노 연주로 돈을 범다"},
+        {age:"10대", txt:"피아노 연주로 돈을 벌다"},
         {age:"30대", txt:"종이컵 영업"},
         {age:"37", txt:"밀크셰이크 믹서 사업"},
         {age:"52", txt:"프랜차이즈 권리를 얻음", key:true},
