@@ -31,6 +31,7 @@ html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);
   font-size:16px;line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;
+  word-break:keep-all;overflow-wrap:break-word;
   background-image:
     radial-gradient(900px 520px at 10% -10%, #FFFDF8 0%, rgba(255,253,248,0) 58%),
     radial-gradient(760px 440px at 108% 2%, #F1EBDD 0%, rgba(241,235,221,0) 62%);
@@ -120,6 +121,7 @@ main{padding-top:var(--hdr)}
 /* ---------- 표지 ---------- */
 #v-cover{display:none}
 #v-cover.is-active{display:flex;flex-direction:column;justify-content:space-between}
+#v-cover .cover{flex:1;align-content:center}
 .cover{display:grid;grid-template-columns:1fr 250px;gap:48px;align-items:center;padding:7vh 0 3vh}
 .cover h1{
   font-family:var(--serif);font-weight:400;letter-spacing:-.035em;
@@ -127,14 +129,14 @@ main{padding-top:var(--hdr)}
 }
 .cover h1 em{font-style:italic;position:relative;color:var(--ink)}
 .cover h1 em::after{
-  content:"";position:absolute;left:0;right:-2%;bottom:.12em;height:.06em;background:var(--gold);opacity:.85;
+  content:"";position:absolute;left:0;right:-2%;bottom:.04em;height:.055em;background:var(--gold);opacity:.85;
 }
 .cover-q{margin-top:26px;font-size:clamp(19px,2.2vw,25px);font-weight:600;letter-spacing:-.03em;color:#2A2620}
 .cover-body{margin-top:14px;font-size:14.5px;color:var(--muted);max-width:470px;line-height:1.75}
 .cover-cta{display:flex;align-items:center;gap:18px;margin-top:32px;flex-wrap:wrap}
 .cta-note{font-size:11.5px;color:var(--muted);letter-spacing:.05em}
 .cover-side{border-left:1px solid var(--line);padding-left:34px;text-align:center}
-.metro{width:120px;height:auto;display:block;margin:0 auto}
+.metro{width:146px;height:auto;display:block;margin:0 auto}
 .metro .rod{transform-origin:60px 196px;animation:swing 1.35s ease-in-out infinite alternate}
 @keyframes swing{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
 .metro-cap{margin-top:16px;font-family:var(--serif);font-size:13px;letter-spacing:.1em;color:var(--ink)}
@@ -280,6 +282,8 @@ main{padding-top:var(--hdr)}
 }
 .blank::placeholder{color:rgba(184,134,11,.4)}
 .blank:focus{outline:none;border-bottom-color:var(--ink)}
+.blank.wide{display:block;width:100%;margin:10px 0 2px;padding:4px 2px 6px;text-align:left;font-size:.86em}
+.blank.wide::placeholder{letter-spacing:0}
 .tface.back .blank{color:#E7C766;border-bottom-color:#E7C766}
 .tface.back .blank::placeholder{color:rgba(231,199,102,.35)}
 .tactions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:16px;border-top:1px dashed var(--line)}
@@ -582,7 +586,7 @@ main{padding-top:var(--hdr)}
   <div class="wrap" style="padding-top:52px">
     <header class="sh rv">
       <div class="kicker"><span class="stepno">Step 2</span><span class="sidx">서로 다른 길</span></div>
-      <h2>네 사람의 시계는 몇 시였을까</h2>
+      <h2>네 사람은 몇 살에 방향을 바꿨을까</h2>
       <p class="lead">전환점의 나이는 ?로 가려져 있습니다. 카드를 눌러 열어보세요.</p>
     </header>
 
@@ -629,7 +633,7 @@ main{padding-top:var(--hdr)}
             <div>
               <div class="tlabel"><i></i>앞면 · 내 시계가 흔들렸던 순간</div>
               <p class="sentence">최근 내 속도가 흔들렸던 순간은
-                <input class="blank" id="f1" type="text" maxlength="34" placeholder="빈칸" autocomplete="off">
+                <input class="blank wide" id="f1" type="text" maxlength="34" placeholder="여기에 적어 보세요" autocomplete="off">
                 이다.</p>
             </div>
             <div class="tactions">
@@ -726,7 +730,7 @@ main{padding-top:var(--hdr)}
   <div class="wrap" style="padding-top:52px">
     <header class="sh rv">
       <div class="kicker"><span class="stepno">Step 5</span><span class="sidx">나만의 시계 벽</span></div>
-      <h2>당신의 시계가 벽에 걸렸습니다</h2>
+      <h2 id="wallTitle">나만의 시계 벽</h2>
       <p class="lead">카드를 누르면 크게 읽을 수 있습니다. 익명으로 걸린 다른 사람의 문장도 함께 있습니다.</p>
     </header>
 
@@ -783,6 +787,9 @@ main{padding-top:var(--hdr)}
     var view = $("#v-"+s);
     if(!view) return;
 
+    $$(".rv", view).forEach(function(el,i){
+      el.style.animationDelay = Math.min(i*55, 520) + "ms";
+    });
     $$(".view").forEach(function(v){ v.classList.remove("is-active"); });
     void document.body.offsetWidth;
     view.classList.add("is-active");
@@ -791,10 +798,6 @@ main{padding-top:var(--hdr)}
 
     var pct = s === "cover" ? 0 : (STEPS.indexOf(s) / (STEPS.length - 1)) * 100;
     $("#bar").style.width = pct + "%";
-
-    $$(".rv", view).forEach(function(el,i){
-      el.style.animationDelay = Math.min(i*55, 520) + "ms";
-    });
 
     if(s === "1") renderStep1();
     if(s === "2") syncOpenCount();
@@ -901,18 +904,19 @@ main{padding-top:var(--hdr)}
       age:27,
       tl:[
         {age:"16", txt:"미술상 점원"},
-        {age:"24", txt:"영국에서 교사, 이어 전도사"},
+        {age:"26", txt:"광산 전도사"},
         {age:"27", txt:"화가가 되기로 결심", key:true},
-        {age:"35", txt:"아를에서 해바라기"}
+        {age:"35", txt:"아를에서 해바라기를 그림"}
       ],
-      story:"미술상 점원도, 전도사도 되지 못했습니다. 스물일곱에야 화가가 되겠다고 마음먹고 독학을 시작했고, 살아서는 그림을 한 점도 팔지 못했습니다."
+      story:"미술상 점원도, 전도사도 되지 못했습니다. 스물일곱에야 화가가 되겠다고 마음먹고 독학을 시작했고, 살아서는 동생 테오의 도움으로 살았습니다."
     },
     {
       no:"03", name:"레이 크록", en:"Ray Kroc · 1902–1984",
       age:52,
       tl:[
-        {age:"35", txt:"종이컵 영업"},
-        {age:"50", txt:"밀크셰이크 믹서 영업"},
+        {age:"10대", txt:"피아노 연주로 돈을 법"},
+        {age:"30대", txt:"종이컵 영업"},
+        {age:"37", txt:"밀크세이크 믹서 사업"},
         {age:"52", txt:"프랜차이즈 권리를 얻음", key:true},
         {age:"53", txt:"첫 매장을 엶"}
       ],
@@ -923,11 +927,11 @@ main{padding-top:var(--hdr)}
       age:40,
       tl:[
         {age:"16", txt:"디트로이트 기계 공장 견습"},
-        {age:"33", txt:"첫 자동차를 만듦"},
+        {age:"32", txt:"첫 자동차를 만듦"},
         {age:"36", txt:"첫 회사, 2년 만에 해산"},
         {age:"40", txt:"포드 모터 컴퍼니 설립", key:true}
       ],
-      story:"시계공의 아들로 태어나 기계공이 되었고, 세운 회사는 두 번 접었습니다. 마흔에 세운 세 번째 회사가 포드였습니다."
+      story:"농가의 아들로 태어나 기계공이 되었고, 세운 회사는 두 번 접었습니다. 마흔에 세운 세 번째 회사가 포드였습니다."
     }
   ];
 
@@ -998,10 +1002,19 @@ main{padding-top:var(--hdr)}
       autoGrow(inp);
     });
   }
-  function autoGrow(inp){
-    inp.style.width = Math.max(90, Math.min(300, (inp.value.length + 3) * 15)) + "px";
+  function textEm(s){
+    var w = 0;
+    for(var i=0;i<s.length;i++){
+      w += /[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af]/.test(s.charAt(i)) ? 1 : 0.55;
+    }
+    return w;
   }
-  function renderBack(){ buildBack(); }
+  function autoGrow(inp){
+    if(inp.classList.contains("wide")) return;
+    var base = inp.value || inp.placeholder || "빈칸";
+    var w = Math.max(4, Math.min(17, textEm(base) + 1.4));
+    inp.style.width = w + "em";
+  }
 
   $("#flipBtn").addEventListener("click", function(){
     if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -1109,6 +1122,8 @@ main{padding-top:var(--hdr)}
       if(c.isNew) el.style.animationDelay = "120ms";
     });
     $("#wallCount").textContent = all.length;
+    var t = $("#wallTitle");
+    if(t) t.textContent = state.wall.length ? "당신의 시계가 벽에 걸렸습니다" : "나만의 시계 벽";
   }
 
   function postCard(word){
@@ -1116,6 +1131,7 @@ main{padding-top:var(--hdr)}
     var w = word.replace(/도$/,"").trim();
     state.ticket = w;
     state.ticketNo++;
+    state.wall.forEach(function(c){ c.isNew = false; });
     state.wall.unshift({
       text:"나는 " + w + "도 괜찮다.",
       who:"나 · 방금",
