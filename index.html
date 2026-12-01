@@ -321,7 +321,7 @@ main{padding-top:var(--hdr)}
   overflow:hidden;
 }
 .ticket::before,.ticket::after{
-  content:"";position:absolute;bottom:38px;width:16px;height:16px;border-radius:50%;background:var(--ivory);
+  content:"";position:absolute;bottom:56px;width:16px;height:16px;border-radius:50%;background:var(--ivory);
   border:1px solid #D9CFB8;
 }
 .ticket::before{left:-10px}
@@ -333,10 +333,8 @@ main{padding-top:var(--hdr)}
 .tk-sentence{font-size:21px;line-height:1.65;letter-spacing:-.045em;font-weight:600;color:var(--ink)}
 .tk-sentence em{font-style:normal;color:var(--gold)}
 .tk-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed #D9CFB8;height:46px;padding-top:0;font-size:10.5px;color:#A79E8C;letter-spacing:.04em}
-.tk-clock{width:26px;height:26px;border:1px solid #D9CFB8;border-radius:50%;position:relative}
-.tk-clock::before,.tk-clock::after{content:"";position:absolute;background:#A79E8C;left:50%;top:50%}
-.tk-clock::before{width:1px;height:8px;transform-origin:bottom center;transform:translate(-50%,-100%) rotate(8deg)}
-.tk-clock::after{width:1px;height:5px;transform-origin:bottom center;transform:translate(-50%,-100%) rotate(118deg)}
+.tk-clock{width:22px;height:22px;display:block}
+.tk-clock svg{display:block}
 .tk-note{margin-top:14px;font-size:11px;color:var(--muted);text-align:center;letter-spacing:.02em}
 
 /* ---------- STEP 5 ---------- */
@@ -718,7 +716,9 @@ main{padding-top:var(--hdr)}
             </div>
             <div class="tk-foot">
               <span id="tkNo">NO. 000 · 2026.12.03</span>
-              <span class="tk-clock" aria-hidden="true"></span>
+              <span class="tk-clock" aria-hidden="true">
+                <svg viewBox="0 0 22 22" width="22" height="22"><circle cx="11" cy="11" r="9.5" fill="none" stroke="#D9CFB8"/><path d="M11 11V5.8" stroke="#A79E8C" stroke-width="1.2"/><path d="M11 11l3.6 2.2" stroke="#A79E8C" stroke-width="1.2"/></svg>
+              </span>
             </div>
           </div>
           <p class="tk-note">오늘 하루, 이 문장 하나만 가져가세요.</p>
